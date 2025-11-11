@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Barbearia Vale — Cinema</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="spinner"></div>
+      <div class="loader-text">Barbearia Vale</div>
+    </div>
+  </div>
+
+  <div id="loginModal" class="overlay modal-visible">
+    <div id="particles-login" class="particles-canvas"></div>
+    <div class="login-card" data-aos="zoom-in">
+      <h2>Bem-vindo</h2>
+      <p class="muted"><i class="fa-solid fa-clapperboard"></i> Entre para acessar a experiência cinematográfica</p>
+      <input id="loginUser" placeholder="Usuário" />
+      <input id="loginPass" placeholder="Senha" type="password" />
+      <div class="login-actions">
+        <button id="loginEnter" class="btn btn-gold">Entrar</button>
+        <button id="loginDemo" class="btn btn-outline">Entrar (demo)</button>
+      </div>
+      <small class="muted">Qualquer usuário/senha funciona (demo)</small>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="overlay hidden-modal">
+    <div class="booking-card" data-aos="zoom-in">
+      <button class="close-btn" id="closeBookingModal" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Agendar <span id="modalServiceName">Serviço</span></h2>
+      <p class="muted">Preencha os detalhes para confirmar seu pedido.</p>
+
+      <form id="detailedBookingForm">
+        <input name="name" placeholder="Seu nome" required />
+        <input name="phone" placeholder="Telefone (WhatsApp)" required />
+        <input type="hidden" name="service" id="modalServiceInput" />
+
+        <div class="input-row">
+          <label for="bookingDate">Data:</label>
+          <input type="date" name="date" id="bookingDate" required />
+        </div>
+        
+        <div class="input-row">
+          <label for="bookingTime">Hora:</label>
+          <input type="time" name="time" id="bookingTime" required />
+        </div>
+
+        <textarea name="notes" placeholder="Observações (opcional)..."></textarea>
+
+        <button class="btn btn-gold" type="submit">Enviar pedido via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu-overlay hidden-mobile-menu">
+      <nav class="mobile-nav">
+          <a href="#home" data-close-menu>Início</a>
+          <a href="#servicos" data-close-menu>Serviços</a>
+          <a href="#galeria" data-close-menu>Galeria</a>
+          <a href="#blog" data-close-menu>Blog</a>
+          <a href="#contato" data-close-menu>Contato</a>
+      </nav>
+      <div class="mobile-actions">
+          <a class="btn btn-gold" href="#contato" data-close-menu>Agende seu horário</a>
+          <button id="openLoginMobile" class="btn btn-outline">Login</button>
+      </div>
+  </div>
+
+  <div id="site" class="site hidden">
+
+    <header class="main-header">
+      <div class="left">
+        <div class="logo-wrap">
+          <img id="logoImg" src="img/BARBER.png" alt="logo" class="logo-img">
+          <div class="brand">
+            <div class="brand-name">Barbearia <span>Vale</span></div>
+            <div class="brand-sub muted desktop-only">Cortes • Barba • Estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="fidelidade desktop-only" title="Pontos de fidelidade">
+          <i class="fa-solid fa-scissors"></i> <span id="fidelidadeCount">0</span>
+        </div>
+
+        <nav class="nav desktop-only">
+          <a href="#home">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#blog">Blog</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="actions">
+          <button id="toggleMenuMobile" class="icon-btn mobile-only" title="Menu">
+              <i class="fa-solid fa-bars"></i>
+          </button>
+          
+          <button id="toggleTheme" class="icon-btn" title="Modo claro/escuro">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
+          <a class="social icon-btn desktop-only" href="https://www.instagram.com/neemias_dev" target="_blank" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <button id="openLogin" class="small-btn desktop-only">Login</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="home" class="hero section">
+      <img src="img/lindo.jpg" alt="hero" class="hero-bg" id="heroBg">
+      <div id="goldSmoke" class="gold-smoke"></div>
+      <div id="particles-hero" class="particles-canvas"></div>
+
+      <div class="hero-content" data-aos="fade-up">
+        <h1>Estilo que transforma</h1>
+        <p class="lead">Na Barbearia Vale, cada corte é uma obra de arte.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#contato">Agende seu horário</a>
+          <a class="btn btn-outline" id="openServices">Ver serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="section services">
+      <div class="container">
+        <h2 class="title" data-aos="fade-right">Nossos Serviços</h2>
+        <div class="cards" data-aos="fade-up">
+          <article class="card">
+            <img src="img/corte.jpg.jpg" alt="Corte">
+            <h3>Corte Masculino</h3>
+            <p>Estilos clássicos e modernos com acabamento profissional.</p>
+            <div class="card-actions">
+              <button class="btn btn-gold" data-service="corte">Agendar</button>
+              <button class="btn btn-outline fidelidade-add">Adicionar corte (fidelidade)</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/barba.png.jpg" alt="Barba">
+            <h3>Design de Barba</h3>
+            <p>Modelagem, navalha e cuidados personalizados.</p>
+            <div class="card-actions">
+              <button class="btn btn-gold" data-service="barba">Agendar</button>
+              <button class="btn btn-outline fidelidade-add">Adicionar corte (fidelidade)</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/tratamento.png.jpg" alt="Tratamento">
+            <h3>Tratamento Capilar</h3>
+            <p>Hidratação e revitalização com produtos premium.</p>
+            <div class="card-actions">
+              <button class="btn btn-gold" data-service="tratamento">Agendar</button>
+              <button class="btn btn-outline fidelidade-add">Adicionar corte (fidelidade)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section gallery">
+      <div class="container">
+        <h2 class="title">Galeria</h2>
+        <div class="grid" data-aos="zoom-in">
+          <div class="grid-item"><img src="img/barbalinda.jpg" alt="Barba detalhe"></div>
+          <div class="grid-item large"><img src="img/corte.jpg.jpg" alt="Corte na máquina"></div>
+          <div class="grid-item"><img src="img/equipamento.jpg" alt="Equipamentos de Barbeiro"></div>
+          <div class="grid-item"><img src="img/lindo.jpg" alt="Barbeiro e cliente"></div>
+          <div class="grid-item"><img src="img/tratamento.png.jpg" alt="Tratamento capilar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="section blog">
+      <div class="container">
+        <h2 class="title">Dicas & Artigos</h2>
+        <div class="posts" data-aos="fade-up">
+          <article class="post">
+            <h3>Como manter a barba entre os cortes</h3>
+            <p>Pequenas rotinas que fazem sua barba parecer recém-feita por semanas. (post demo)</p>
+            <a class="read-more" href="#">Ler mais →</a>
+          </article>
+
+          <article class="post">
+            <h3>Qual produto usar para cada tipo de cabelo</h3>
+            <p>Entenda ceramidas, pomadas e óleos. (post demo)</p>
+            <a class="read-more" href="#">Ler mais →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section contato">
+      <div class="container">
+        <h2 class="title">Contato & Agendamento</h2>
+        <div class="contact-grid" data-aos="fade-up">
+          <div class="contact-card">
+            <p>📍 Rua Principal, 123 — Vale City</p>
+            <p>📞 (11) 4002-8922</p>
+            <p>⏰ Seg–Sex 09:00–20:00 • Sáb 09:00–14:00</p>
+          </div>
+
+          <div class="contact-card">
+            <form id="bookingForm">
+              <input name="name" placeholder="Seu nome" required />
+              <input name="phone" placeholder="Telefone (WhatsApp)" required />
+              <select name="service" required>
+                <option value="">Escolha um serviço</option>
+                <option value="corte">Corte</option>
+                <option value="barba">Barba</option>
+                <option value="combo">Corte + Barba</option>
+              </select>
+              <input type="date" name="date" required />
+              <button class="btn btn-gold" type="submit">Enviar pedido</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="img/BARBER.png" alt="logo" class="logo-footer">
+          <div>
+            <div class="brand-name">Barbearia <span>Vale</span></div>
+            <div class="muted">Feito por <strong>Neemias</strong></div>
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <p>Rua Principal, 123 — Vale City</p>
+          <p>📞 4002-8922</p>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/neemias_dev" target="_blank" class="social">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href="https://wa.me/5540028922" target="_blank" class="social whatsapp-link">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Barbearia Vale — Todos os direitos reservados.</div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/5540028922" target="_blank" title="Fale conosco">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+  </div> <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
